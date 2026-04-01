@@ -23,17 +23,16 @@ service CatalogService @(requires: 'any') {
         stock : Integer
     };
 
+    @requires: 'admin'
+    action cancelOrder(book : Books) returns Boolean;
+
     // access control restrictions
     annotate Reviews with @restrict : [
         {
-            grant : 'READ',
-            to : 'any'
-        },
-        {
-            grant : 'CREATE',
-            to : 'authenticated-user'
+            grant : '*',
+            to : 'admin'
         }
     ];
 }
 
-annotate CatalogService with @odata;
+annotate CatalogService with @odata @mcp;

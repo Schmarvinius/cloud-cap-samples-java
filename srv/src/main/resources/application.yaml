@@ -132,3 +132,6 @@ spring:
 cds:
   data-source:
     auto-config.enabled: false
+  security:
+    authentication:
+      authenticate-metadata-endpoints: false

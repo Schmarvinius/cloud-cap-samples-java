@@ -29,6 +29,16 @@
 
     <dependency>
       <groupId>com.sap.cds</groupId>
+      <artifactId>cds-adapter-mcp</artifactId>
+    </dependency>
+
+    <dependency>
+      <groupId>com.sap.cds</groupId>
+      <artifactId>cds-feature-ord</artifactId>
+    </dependency>
+
+    <dependency>
+      <groupId>com.sap.cds</groupId>
       <artifactId>cds-starter-cloudfoundry</artifactId>
       <scope>runtime</scope>
     </dependency>
@@ -218,6 +228,9 @@
             <configuration>
               <commands>
                 <command>build --for java</command>
+                <command>build --for ord -o "${project.basedir}/src/main/resources/ord"</command>
+                <command>compile srv/mcp-service.cds -2 mcp &gt;
+									"${project.basedir}/src/main/resources/ord/customer.bookshopcds_apiResource_MCPService_v1/MCPService.mcp.json"</command>
                 <command>deploy --to h2 --with-mocks --dry --out "${project.basedir}/src/main/resources/schema-h2.sql"</command>
                 <command>compile srv/cat-service.cds -2 openapi --openapi:url /api/browse &gt;
 									"${project.basedir}/src/main/resources/swagger/openapi.json"</command>

@@ -1,10 +1,12 @@
 {
+  "name": "bookshop-cds",
   "dependencies": {
     "@cap-js/hana": "^2",
     "@sap/cds": "^9",
     "@sap/cds-mtxs": "^3",
     "@sap/xssec": "^4",
-    "express": "^4"
+    "express": "^4",
+    "@cap-js/ord": "https://github.com/cap-js/ord.git#main"
   },
   "devDependencies": {
     "@cap-js/sqlite": "^2"
@@ -13,10 +15,15 @@
     "node": "^22"
   },
   "cds": {
-    "profiles": ["mtx-sidecar", "java"]
+    "profiles": ["mtx-sidecar", "java"],
+    "ord": {
+      "namespace": "sap.sample",
+      "policyLevels": ["sap:core:v1"],
+      "description": "This is a custom description"
+    }
   },
   "scripts": {
     "start": "cds-serve",
-    "build": "cds build ../.. --for mtx-sidecar --production && npm ci --prefix gen"
+    "build": "cds build ../.. --for mtx-sidecar --production && npm install --prefix gen"
   }
 }
